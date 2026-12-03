@@ -796,6 +796,27 @@ body[data-page]:not([data-page="1"]) header .ch.cur::after{display:none!importan
 #mdlg .mzbar button{min-height:40px;padding:0 16px;border:1px solid #E8CFA0;border-radius:999px;background:#E8CFA0;color:#2D241B;font-weight:700;cursor:pointer}
 #mdlg .mzbar span{font-size:.8rem;color:#E8CFA0;opacity:.8}
 #mdlg.zoom .mzbar span{display:none}
+
+/* 真空包送驗結果 */
+#ship .lab{margin:16px 0 0;background:var(--card);color:var(--cardink);border:1px solid var(--gold);border-radius:8px;padding:14px 16px}
+#ship .lab h3{font-family:var(--serif);color:var(--green);font-size:1.2rem;margin:0}
+#ship .lab-src{margin:4px 0 8px;font-size:.85rem;color:#5A4632;line-height:1.6}
+#ship .lab-list{list-style:none;margin:0;padding:0}
+#ship .lab-list li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n a" "r a";gap:0 10px;align-items:center;padding:9px 0;border-bottom:1px dashed #D9C49A}
+#ship .lab-list li:last-child{border-bottom:0}
+#ship .lab-list .rn{grid-area:n;font-weight:700;font-family:var(--serif)}
+#ship .lab-list .rr{grid-area:r;font-size:.82rem;color:var(--green)}
+#ship .lab-list a{grid-area:a;min-height:40px;line-height:40px;padding:0 14px;border:1px solid var(--green);border-radius:6px;color:var(--green);font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap}
+#ship .lab-nut{margin-top:10px;border-top:1px solid #D9C49A;padding-top:8px}
+#ship .lab-nut summary{cursor:pointer;font-weight:700;color:var(--red);min-height:40px;line-height:40px}
+#ship .lab-tbl{overflow-x:auto;margin-top:4px}
+#ship .lab-tbl table{border-collapse:collapse;font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ship .lab-tbl th,#ship .lab-tbl td{padding:6px 8px;border-bottom:1px solid #E3D5B6;text-align:right}
+#ship .lab-tbl th[scope=row],#ship .lab-tbl thead th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+#ship .lab-tbl thead th{color:#5A4632;font-weight:700}
+#ship .lab-tbl small{display:block;font-weight:400;font-size:.72rem}
+#ship .lab-note{margin:8px 0 0;font-size:.78rem;color:#5A4632;line-height:1.6}
+.prod .labtag{display:inline-block;margin:2px 0 6px;font-size:.78rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:1px 8px;text-decoration:none}
 </style>
 </head>
 <body data-page="1">
@@ -1013,6 +1034,16 @@ setTimeout(hide,4000);document.getElementById("skip").onclick=hide;})();</script
 <li><b>付款方式</b><span>匯款或貨到付款</span></li>
 <li><b>出貨方式</b><span>7-11 店到店、宅急便</span></li>
 </ul>
+
+<section class="lab" id="lab" aria-labelledby="labT">
+<h3 id="labT">真空包送驗結果</h3>
+<p class="lab-src">委託 SGS 台灣檢驗科技（食品實驗室－高雄）檢驗<br>收樣 2026/11/13・報告日期 2026/11/24</p>
+<ul class="lab-list"><li><span class="rn">椰子雞</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01887.pdf" target="_blank" rel="noopener">看報告</a></li><li><span class="rn">狗尾雞</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01888.pdf" target="_blank" rel="noopener">看報告</a></li><li><span class="rn">白斬雞</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01889.pdf" target="_blank" rel="noopener">看報告</a></li><li><span class="rn">蒜頭雞</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01891.pdf" target="_blank" rel="noopener">看報告</a></li><li><span class="rn">香菇雞</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01892.pdf" target="_blank" rel="noopener">看報告</a></li><li><span class="rn">剝皮辣椒雞</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01890.pdf" target="_blank" rel="noopener">看報告</a></li><li><span class="rn">羊肉火鍋</span><span class="rr">腸桿菌科 陰性・沙門氏桿菌 陰性</span><a href="reports/AVA26B01893.pdf" target="_blank" rel="noopener">看報告</a></li></ul>
+<details class="lab-nut"><summary>營養成分檢驗數值（每 100 公克）</summary>
+<div class="lab-tbl"><table><thead><tr><th scope="col">品項</th><th scope="col">熱量<small>大卡</small></th><th scope="col">蛋白質<small>g</small></th><th scope="col">脂肪<small>g</small></th><th scope="col">飽和脂肪<small>g</small></th><th scope="col">反式脂肪<small>g</small></th><th scope="col">碳水化合物<small>g</small></th><th scope="col">糖<small>g</small></th><th scope="col">鈉<small>mg</small></th></tr></thead><tbody><tr><th scope="row">椰子雞</th><td>78.0</td><td>5.8</td><td>4.0</td><td>1.27</td><td>未檢出</td><td>4.7</td><td>4.7</td><td>73.1</td></tr><tr><th scope="row">狗尾雞</th><td>56.6</td><td>6.9</td><td>3.0</td><td>0.94</td><td>未檢出</td><td>0.5</td><td>未檢出</td><td>236.2</td></tr><tr><th scope="row">白斬雞</th><td>242.9</td><td>24.5</td><td>16.1</td><td>4.84</td><td>未檢出</td><td>0.0</td><td>未檢出</td><td>159.0</td></tr><tr><th scope="row">蒜頭雞</th><td>62.3</td><td>6.8</td><td>3.5</td><td>1.17</td><td>未檢出</td><td>0.9</td><td>未檢出</td><td>235.0</td></tr><tr><th scope="row">香菇雞</th><td>49.1</td><td>5.8</td><td>2.3</td><td>0.80</td><td>未檢出</td><td>1.3</td><td>0.8</td><td>228.7</td></tr><tr><th scope="row">剝皮辣椒雞</th><td>56.4</td><td>5.5</td><td>3.2</td><td>1.01</td><td>未檢出</td><td>1.4</td><td>1.0</td><td>335.7</td></tr><tr><th scope="row">羊肉火鍋</th><td>105.4</td><td>5.0</td><td>8.2</td><td>2.92</td><td>0.08</td><td>2.9</td><td>0.5</td><td>207.5</td></tr></tbody></table></div>
+<p class="lab-note">表內「未檢出」指低於該項目定量極限（0.05 g 或 0.5 g／100 g）。</p></details>
+<p class="lab-note">以上為 2026/11/13 送驗樣品之檢驗結果，僅代表當次送驗樣品，報告不對產品合法性做判斷。南瓜米粉未在本次送驗範圍。公開報告已遮蔽聯絡人個資。</p>
+</section>
 <p class="note">上方金額為試算，實際金額與運費以店家確認為準。</p>
 <div class="btns">
 <a class="btn" href="https://line.me/R/ti/p/%40999ziufj">LINE 訂購</a>
@@ -1389,7 +1420,7 @@ var P=[
  {k:"拍攝中",n:"羊肉火鍋",p:1000},
  {k:"南瓜米粉",n:"南瓜米粉",p:150}
 ],Q=P.map(function(){return 0});
-$("prods").innerHTML=P.map(function(x,i){return'<div class="card prod"><button type="button" class="pic" data-i="'+i+'" aria-label="放大看'+x.n+'照片"><img src="'+IMG[x.k]+'" alt="'+x.n+'">'+(x.k!=="拍攝中"?'<i class="demo-l">擺盤示意</i>':"")+'</button><div><h3>'+x.n+'</h3><div class="pr">NT$'+x.p+'</div>'+''+'<div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="'+x.n+'減少一份">−</button><output id="q'+i+'" aria-live="polite">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="'+x.n+'增加一份">＋</button></div></div></div>'}).join("");
+var LAB={"椰子雞": "AVA26B01887", "狗尾雞": "AVA26B01888", "白斬雞": "AVA26B01889", "蒜頭雞": "AVA26B01891", "香菇雞": "AVA26B01892", "剝皮辣椒雞": "AVA26B01890", "羊肉火鍋": "AVA26B01893"};$("prods").innerHTML=P.map(function(x,i){return'<div class="card prod"><button type="button" class="pic" data-i="'+i+'" aria-label="放大看'+x.n+'照片"><img src="'+IMG[x.k]+'" alt="'+x.n+'">'+(x.k!=="拍攝中"?'<i class="demo-l">擺盤示意</i>':"")+'</button><div><h3>'+x.n+'</h3><div class="pr">NT$'+x.p+'</div>'+(LAB[x.n.replace(/湯|（.*）/g,"")]?'<a class="labtag" href="reports/'+LAB[x.n.replace(/湯|（.*）/g,"")]+'.pdf" target="_blank" rel="noopener">✓ 已送驗・看報告</a>':'')+'<div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="'+x.n+'減少一份">−</button><output id="q'+i+'" aria-live="polite">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="'+x.n+'增加一份">＋</button></div></div></div>'}).join("");
 $("prods").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.classList.contains("pic")){var x=P[+b.dataset.i];if(x.k==="拍攝中")return;openPh([[x.k,x.n+"　NT$"+x.p]],0);return}
