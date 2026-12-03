@@ -1337,7 +1337,7 @@ function isDish(k){return k!=="拍攝中"&&(k==="白斬雞半隻"||GAL.some(func
  Object.keys(M).forEach(function(c){M[c].forEach(function(x){var t=(x[2]||"").split("｜").filter(function(k){return k&&k!=="新品"&&k!=="需預訂"&&k!=="可真空宅配"});if(x[0]==="烤雞"&&t.indexOf("推薦")<0)t.unshift("推薦");if(VAC.indexOf(x[0])>-1)t.push("可真空宅配");if(VEG.indexOf(x[0])>-1)t.push("可素食");x[2]=t.join("｜")})})})();
 var cats=Object.keys(M),names=cats.concat(["合菜·雙人套餐"]),mcat=0,cartItems=[];
 var MPAGE={"湯類":1,"雞肉料理":2,"熱炒":3,"蔬菜·飯麵·蛋":4,"合菜":5,"雙人套餐":8,"合菜·雙人套餐":5};
-var DUO=["酸菜湯","白斬雞／烤雞（擇一）","蔥爆鹹豬肉","季節炒時蔬（小）","白飯2碗"];
+var DUO=["酸菜湯（湯品不可更換）","白斬雞／烤雞（擇一）","蔥爆鹹豬肉","季節炒時蔬（小）","白飯2碗"];
 function tagHtml(x){var t=x[2]?x[2].split("｜"):[];var ord=["推薦","本期推薦","可素食","可真空宅配"];t.sort(function(a,b){var i=ord.indexOf(a),j=ord.indexOf(b);return(i<0?9:i)-(j<0?9:j)});
  return'<span class="ics">'+t.map(function(k){return TI[k]?'<span class="mi" role="img" aria-label="'+k+'" title="'+k+'">'+TI[k]+'</span>':'<span class="tag">'+k+'</span>'}).join("")+'</span>'}
 var TI={"推薦":'<svg viewBox="0 0 24 24"><path class="f-red" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
@@ -1486,7 +1486,7 @@ document.addEventListener("click",function(e){var a=e.target.closest('a[href^="t
 })();
 
 /* ---------- 現場菜單翻頁 ---------- */
-(function(){var P=[["images/menu41-029a7b2e.webp", "封面"], ["images/menu42-a4af6319.webp", "湯類"], ["images/menu43-a064a680.webp", "雞肉料理"], ["images/menu44-886e86f9.webp", "熱炒"], ["images/menu45-7c701675.webp", "蔬菜・飯麵・蛋"], ["images/menu46-5d20587f.webp", "6500元合菜"], ["images/menu47-7951512b.webp", "5500元合菜"], ["images/menu48-bb3131ad.webp", "4500／4000元合菜"], ["images/menu49-aa081afb.webp", "雙人套餐・湯品可更換"], ["images/menu50-d8a68bd7.webp", "封底"]],k=0,d=$("mdlg");
+(function(){var P=[["images/menu41-029a7b2e.webp", "封面"], ["images/menu42-a4af6319.webp", "湯類"], ["images/menu43-a064a680.webp", "雞肉料理"], ["images/menu44-886e86f9.webp", "熱炒"], ["images/menu45-7c701675.webp", "蔬菜・飯麵・蛋"], ["images/menu46-5d20587f.webp", "6500元合菜"], ["images/menu47-7951512b.webp", "5500元合菜"], ["images/menu48-bb3131ad.webp", "4500／4000元合菜"], ["images/menu49-05d75b15.webp", "雙人套餐・湯品可更換"], ["images/menu50-d8a68bd7.webp", "封底"]],k=0,d=$("mdlg");
  $("mbookImg").src=P[0][0];
  $("mtrack").innerHTML=P.map(function(p){return'<img loading="lazy" src="'+p[0]+'" alt="現場菜單：'+p[1]+'">'}).join("");
  $("mthumbs").innerHTML=P.map(function(p,i){return'<button type="button" data-i="'+i+'" aria-label="第'+(i+1)+'頁 '+p[1]+'"><img src="'+p[0]+'" alt=""></button>'}).join("");
