@@ -1223,6 +1223,7 @@ function slots(wd,hol){var w=(wd===0||wd===6)?[[660,840],[960,1170]]:[[660,840],
 function recNow(name){for(var i=0;i<NEWS.length;i++){var n=NEWS[i];if(n.dish===name&&now.ymd>=n.date&&(!n.end||now.ymd<=n.end))return true}return false}
 function closedSlot(ymd){for(var i=0;i<NEWS.length;i++){var n=NEWS[i];if(n.type==="店休"&&n.closed&&n.closed.indexOf(ymd)>-1)return"全天";if(n.type==="店休"&&n.slot&&ymd>=n.date&&ymd<=(n.end||n.date))return n.slot}return null}
 function hm(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function dateOfDay(d){var p=now.ymd.split("-"),t=new Date(Date.UTC(+p[0],p[1]-1,+p[2]+((d-now.wd+7)%7)));return t.getUTCFullYear()+"-"+String(t.getUTCMonth()+1).padStart(2,"0")+"-"+String(t.getUTCDate()).padStart(2,"0")}
 function twNow(){var p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Taipei",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{wd:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday],mo:+p.month,ymd:p.year+"-"+p.month+"-"+p.day,m:(+p.hour%24)*60+(+p.minute)}}
 function pc(m){return Math.max(0,Math.min(100,(m-600)/600*100))}
 function bar(w,offDinner,nowM){var h='<div class="tb'+(nowM!=null&&nowM>=600&&nowM<=1200?' hasnow':'')+'"><div class="tbt">',lab=["午餐","晚餐"];
@@ -1243,14 +1244,21 @@ function renderStatus(){
   else{$("status").textContent=cl==="全天"?"今日店休":"今天營業已結束";$("substatus").textContent=cl?"今日"+(cl==="全天"?"":cl+"時段")+"臨時店休，詳見最新消息":"明天見，歡迎鄉親再來";$("countdown").textContent=""}
 }
 function dayBar(){var t=selDay===now.wd,hol=t&&HOLIDAYS.indexOf(now.ymd)>-1,w=slots(selDay,hol),full=slots(selDay,true),off=w.length<2?full[1]:null;
-  if(t){var cl=closedSlot(now.ymd);if(cl==="全天")return'<p style="margin:14px 0 0"><span class="slot off">今日店休</span></p>';if(cl==="晚餐"){w=w.slice(0,1);off=full[1]}else if(cl==="午餐")w=w.slice(1)}
+  var cl=closedSlot(dateOfDay(selDay));
+  if(cl==="全天")return"";
+  if(cl==="晚餐"){w=w.slice(0,1);off=full[1]}else if(cl==="午餐")w=w.slice(1);
   return bar(w,off,t?now.m:null)}
 function renderWeek(){
-  var h="";for(var i=1;i<=7;i++){var d=i%7,ww=slots(d,false);h+='<button type="button" data-d="'+d+'" aria-pressed="'+(d===selDay)+'"'+(d===now.wd?' class="today"':'')+' aria-label="'+DAYS[d]+(ww.length<2?"，晚上店休":"")+'"><span>'+DAYS[d].slice(1)+'</span><span class="mk" aria-hidden="true"><i></i><i'+(ww.length<2?' class="x"':'')+'></i></span></button>'}
+  var h="";for(var i=1;i<=7;i++){var d=i%7,ww=slots(d,false),cd=closedSlot(dateOfDay(d)),xa=cd==="全天"||cd==="午餐",xb=ww.length<2||cd==="全天"||cd==="晚餐";h+='<button type="button" data-d="'+d+'" aria-pressed="'+(d===selDay)+'"'+(d===now.wd?' class="today"':'')+' aria-label="'+DAYS[d]+(cd?"，臨時店休":(ww.length<2?"，晚上店休":""))+'"><span>'+DAYS[d].slice(1)+'</span><span class="mk" aria-hidden="true"><i'+(xa?' class="x"':'')+'></i><i'+(xb?' class="x"':'')+'></i></span></button>'}
   $("week").innerHTML=h;
-  var hol=selDay===now.wd&&HOLIDAYS.indexOf(now.ymd)>-1,w=slots(selDay,hol),full=slots(selDay,true),s='<b>'+DAYS[selDay]+(selDay===now.wd?'（今天）':'')+'</b><div class="slots">';
-  s+='<span class="slot">午餐 '+hm(w[0][0])+'–'+hm(w[0][1])+'</span>';
-  s+=w[1]?'<span class="slot">晚餐 '+hm(w[1][0])+'–'+hm(w[1][1])+'</span>':'<span class="slot off">晚上店休</span><span class="note" style="align-self:center">遇國定假日正常營業</span>';
+  var hol=selDay===now.wd&&HOLIDAYS.indexOf(now.ymd)>-1,w=slots(selDay,hol),full=slots(selDay,true),sd=dateOfDay(selDay),cl=closedSlot(sd),sp=sd.split("-"),
+  s='<b>'+DAYS[selDay]+(selDay===now.wd?(cl?'（今天 '+(+sp[1])+'/'+(+sp[2])+'）':'（今天）'):(cl?'（'+(+sp[1])+'/'+(+sp[2])+'）':''))+'</b><div class="slots">';
+  if(cl==="全天"){s+='<span class="slot off">全天臨時店休</span><span class="note" style="align-self:center">詳見最新消息</span>'}
+  else{
+    s+=cl==="午餐"?'<span class="slot off">午餐臨時店休</span>':'<span class="slot">午餐 '+hm(w[0][0])+'–'+hm(w[0][1])+'</span>';
+    if(cl==="晚餐")s+='<span class="slot off">晚餐臨時店休</span>';
+    else s+=w[1]?'<span class="slot">晚餐 '+hm(w[1][0])+'–'+hm(w[1][1])+'</span>':'<span class="slot off">晚上店休</span><span class="note" style="align-self:center">遇國定假日正常營業</span>';
+  }
   $("dayinfo").innerHTML=s+'</div>'+dayBar();
 }
 $("week").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;selDay=+b.dataset.d;renderWeek()});
